@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# /api/save-entry -> Netlify Function "save-entry"
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# SPA-Fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
